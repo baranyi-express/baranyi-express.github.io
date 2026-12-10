@@ -30,9 +30,11 @@ input,textarea{font:inherit;-webkit-user-select:text;user-select:text}
 .scr{position:fixed;inset:0;z-index:2;display:none;flex-direction:column;align-items:center;padding:calc(var(--safeT) + 64px) 18px calc(var(--safeB) + 14px)}
 .scr.on{display:flex}
 .scr.mid{justify-content:center;gap:14px}.scr.mid>*{margin-top:0}
+#moon{position:absolute;right:26px;top:calc(var(--safeT) + 70px);width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#fffdf0,#f4ecc8);box-shadow:0 0 30px 12px rgba(255,249,230,.35);transition:filter .35s}
+body.blur #moon{filter:blur(6px) brightness(.7)}
 #scene{transition:filter .35s}body.blur #scene{filter:blur(6px) brightness(.7)}
 .scr.full{padding-top:calc(var(--safeT) + 18px)}
-h1{margin:0;font-size:clamp(28px,8.5vw,40px);font-weight:900;text-align:center;line-height:1.05;text-shadow:0 3px 14px rgba(0,0,0,.5)}
+h1{margin:0;font-size:clamp(28px,8.8vw,40px);font-weight:900;text-align:center;line-height:1.05;text-shadow:0 3px 14px rgba(0,0,0,.5)}
 h2{margin:0;font-size:22px;font-weight:800;text-align:center;text-shadow:0 2px 10px rgba(0,0,0,.5)}
 p{margin:0}
 .sub{color:#fff;text-align:center;font-size:16px;line-height:1.35;text-shadow:0 1px 6px rgba(0,0,0,.6)}
@@ -106,7 +108,7 @@ p{margin:0}
 @keyframes purrw{to{transform:translateY(2px) scale(1.01,.99)}}
 .cart .hat2{position:absolute;width:62%;left:30%;top:-16%;transform:rotate(16deg);pointer-events:none}
 .cutout{display:block;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45));pointer-events:none}
-.startcat{position:relative;height:min(30vh,260px);margin:auto 0 4px;align-self:flex-start;margin-left:max(-8px,calc(50vw - 210px))}
+.startcat{position:absolute;z-index:3;height:240px;left:-12px;top:40%;pointer-events:none}
 .startcat img.c{height:100%;width:auto;display:block}
 .startcat .hat2{position:absolute;width:40%;left:56%;top:9%;transform:rotate(18deg)}
 .pinhead{position:relative;width:104px;height:120px;margin-top:0}
@@ -180,6 +182,7 @@ p{margin:0}
 .spin{width:34px;height:34px;border:4px solid rgba(255,255,255,.25);border-top-color:#fff;border-radius:50%;animation:sp 1s linear infinite;margin:10px auto}
 @keyframes sp{to{transform:rotate(360deg)}}
 @media (max-width:380px){.tile b{font-size:16px}}
+@media (max-height:760px){.sub2{display:none}}
 @media (max-height:700px){.tile{min-height:0;padding:10px}.tile .ic{width:26px;height:26px;margin-bottom:3px}.tile small{font-size:12px}.mtitle{font-size:22px}#s-pin.scr.mid{gap:8px}#s-menu.scr.mid{gap:8px;padding-top:calc(var(--safeT) + 56px)}.hello .cart{width:min(22vw,96px)}.bubble{font-size:15px;padding:10px 12px}.count{font-size:14px}.count+.count{display:none}}
 </style>
 </head>
@@ -201,23 +204,17 @@ p{margin:0}
 </defs>
 <rect width="400" height="800" fill="url(#sky)"/>
 <g id="stars"></g>
-<circle cx="352" cy="118" r="38" fill="url(#moonG)"/>
-<circle cx="352" cy="118" r="20" fill="#fffbea"/>
-<circle cx="345" cy="113" r="4" fill="#efe6c8" opacity=".6"/><circle cx="358" cy="124" r="2.8" fill="#efe6c8" opacity=".6"/>
+
 <!-- far ridge with Salgó's ruin on the left peak -->
 <path d="M0 500 C30 470 50 452 70 448 C88 452 104 476 130 488 C170 500 200 494 230 488 C270 482 310 492 350 486 C376 482 392 488 400 486 L400 800 L0 800Z" fill="#33427a" opacity=".9"/>
 <path d="M60 450 L60 436 L64 436 L64 432 L69 432 L69 438 L76 438 L76 450Z" fill="#2a376a"/>
 <path d="M30 478 C46 466 58 456 70 452 C84 456 96 470 110 480" stroke="#dfe6fa" stroke-width="2" fill="none" opacity=".5"/>
-<!-- Somoskő hill (basalt cone) -->
-<path d="M70 640 C120 590 160 540 196 506 C214 488 234 478 256 478 C280 478 300 490 318 510 C344 540 372 590 420 630 L420 800 L70 800Z" fill="url(#hillF)"/>
-<!-- basalt columns: the stone cascade -->
-<g stroke="#7280ad" stroke-width="2.4" opacity=".8" stroke-linecap="round">
-<path d="M214 520 C206 540 200 560 196 586"/><path d="M222 518 C216 544 212 566 210 596"/><path d="M230 517 C226 546 224 570 224 602"/><path d="M238 517 C236 546 236 574 238 604"/><path d="M246 518 C246 548 248 574 252 600"/><path d="M254 519 C256 546 260 570 266 594"/><path d="M262 521 C266 544 272 564 280 586"/>
-</g>
-<g stroke="#a4afd6" stroke-width="1" opacity=".55"><path d="M218 519 C212 542 208 562 205 590"/><path d="M234 517 C231 546 230 572 231 603"/><path d="M250 518 C251 547 254 572 259 597"/></g>
-<path d="M206 514 C226 506 254 506 272 516 L270 522 C252 513 228 513 208 521Z" fill="#e9eefc"/>
-<g id="castle">
+<g id="hillG" transform="translate(40 0)">
+<!-- Somoskő hill -->
+<path d="M30 670 C90 616 126 574 148 542 C160 524 168 512 176 504 L336 504 C344 512 352 524 364 542 C388 578 424 618 484 670 L484 800 L30 800Z" fill="url(#hillF)"/>
+<path d="M176 504 L336 504 C342 510 346 516 350 524 C336 518 322 522 308 517 C290 523 272 515 256 519 C238 513 218 521 200 515 C188 521 176 517 164 522 C168 514 172 508 176 504Z" fill="#eef2ff"/>
 <ellipse cx="250" cy="420" rx="120" ry="90" fill="url(#glow)" opacity=".3"/>
+<g id="castle">
 <!-- ruined curtain wall, left -->
 <path d="M178 506 L180 470 L186 466 L190 472 L196 462 L204 464 L206 456 L214 454 L214 506Z" fill="url(#stoneG)"/>
 <path d="M180 470 L186 466 L190 472 L196 462 L204 464 L206 456 L214 454 L214 458 L206 460 L204 468 L196 466 L190 476 L186 470 L180 474Z" fill="#eef2ff"/>
@@ -241,14 +238,10 @@ p{margin:0}
 <path d="M248 292 L258 326 Q252 322 247 328 Q242 322 238 326Z" fill="#f4f7ff"/>
 <path d="M239 322 Q246 316 256 320 L253 312 Q248 306 243 312Z" fill="#f4f7ff"/>
 <line x1="248" y1="292" x2="248" y2="280" stroke="#2b2420" stroke-width="1.6"/><circle cx="248" cy="279" r="2" fill="#f3c969"/>
-<!-- wreath on the tower -->
-<g transform="translate(247 420)"><circle r="7" fill="none" stroke="#2f7d5b" stroke-width="3.5"/><circle cx="0" cy="7" r="2" fill="#d8394f"/><circle cx="-5" cy="-4" r="1" fill="#ffd86b"/><circle cx="5" cy="-3" r="1" fill="#ff6b81"/></g>
-<!-- snow drifts at the base -->
-<path d="M172 508 C200 498 230 504 250 506 C276 500 304 500 334 510 L334 516 L172 516Z" fill="#eef2ff"/>
 </g>
 <!-- firs on castle hill -->
-<g fill="#16203f"><path d="M150 588 l12 -44 l12 44z"/><path d="M170 572 l10 -36 l10 36z"/><path d="M322 556 l10 -38 l10 38z"/><path d="M340 576 l12 -44 l12 44z"/><path d="M190 540 l8 -30 l8 30z"/><path d="M300 534 l8 -28 l8 28z"/></g>
-<g fill="#dfe6fa" opacity=".85"><path d="M162 546 l-4 12 l8 0z"/><path d="M180 538 l-3 10 l6 0z"/><path d="M332 520 l-3 10 l6 0z"/><path d="M352 534 l-4 12 l8 0z"/></g>
+<path d="M259.3 552 L266 528 L272.7 552Z" fill="#16203f"/><path d="M263.4 537.1 L266 528 L268.6 537.1 Q266 535.9 263.4 537.1Z" fill="#dfe6fa" opacity=".9"/><path d="M330.5 556 L340 522 L349.5 556Z" fill="#16203f"/><path d="M336.3 534.9 L340 522 L343.7 534.9 Q340 533.2 336.3 534.9Z" fill="#dfe6fa" opacity=".9"/><path d="M206.7 556 L214 530 L221.3 556Z" fill="#16203f"/><path d="M211.1 539.9 L214 530 L216.9 539.9 Q214 538.6 211.1 539.9Z" fill="#dfe6fa" opacity=".9"/><path d="M140.5 560 L150 526 L159.5 560Z" fill="#16203f"/><path d="M146.3 538.9 L150 526 L153.7 538.9 Q150 537.2 146.3 538.9Z" fill="#dfe6fa" opacity=".9"/><path d="M229.6 568 L238 538 L246.4 568Z" fill="#16203f"/><path d="M234.7 549.4 L238 538 L241.3 549.4 Q238 547.9 234.7 549.4Z" fill="#dfe6fa" opacity=".9"/><path d="M283.0 572 L292 540 L301.0 572Z" fill="#16203f"/><path d="M288.5 552.2 L292 540 L295.5 552.2 Q292 550.6 288.5 552.2Z" fill="#dfe6fa" opacity=".9"/><path d="M187.6 578 L196 548 L204.4 578Z" fill="#16203f"/><path d="M192.7 559.4 L196 548 L199.3 559.4 Q196 557.9 192.7 559.4Z" fill="#dfe6fa" opacity=".9"/><path d="M344.8 586 L356 546 L367.2 586Z" fill="#16203f"/><path d="M351.6 561.2 L356 546 L360.4 561.2 Q356 559.2 351.6 561.2Z" fill="#dfe6fa" opacity=".9"/><path d="M153.8 592 L165 552 L176.2 592Z" fill="#16203f"/><path d="M160.6 567.2 L165 552 L169.4 567.2 Q165 565.2 160.6 567.2Z" fill="#dfe6fa" opacity=".9"/><path d="M243.9 600 L254 564 L264.1 600Z" fill="#16203f"/><path d="M250.0 577.7 L254 564 L258.0 577.7 Q254 575.9 250.0 577.7Z" fill="#dfe6fa" opacity=".9"/><path d="M121.9 604 L132 568 L142.1 604Z" fill="#16203f"/><path d="M128.0 581.7 L132 568 L136.0 581.7 Q132 579.9 128.0 581.7Z" fill="#dfe6fa" opacity=".9"/><path d="M319.9 604 L330 568 L340.1 604Z" fill="#16203f"/><path d="M326.0 581.7 L330 568 L334.0 581.7 Q330 579.9 326.0 581.7Z" fill="#dfe6fa" opacity=".9"/><path d="M362.2 612 L374 570 L385.8 612Z" fill="#16203f"/><path d="M369.4 586.0 L374 570 L378.6 586.0 Q374 583.9 369.4 586.0Z" fill="#dfe6fa" opacity=".9"/><path d="M213.4 612 L224 574 L234.6 612Z" fill="#16203f"/><path d="M219.8 588.4 L224 574 L228.2 588.4 Q224 586.5 219.8 588.4Z" fill="#dfe6fa" opacity=".9"/><path d="M293.9 612 L304 576 L314.1 612Z" fill="#16203f"/><path d="M300.0 589.7 L304 576 L308.0 589.7 Q304 587.9 300.0 589.7Z" fill="#dfe6fa" opacity=".9"/><path d="M169.7 622 L182 578 L194.3 622Z" fill="#16203f"/><path d="M177.2 594.7 L182 578 L186.8 594.7 Q182 592.5 177.2 594.7Z" fill="#dfe6fa" opacity=".9"/><path d="M335.7 634 L348 590 L360.3 634Z" fill="#16203f"/><path d="M343.2 606.7 L348 590 L352.8 606.7 Q348 604.5 343.2 606.7Z" fill="#dfe6fa" opacity=".9"/><path d="M266.2 636 L278 594 L289.8 636Z" fill="#16203f"/><path d="M273.4 610.0 L278 594 L282.6 610.0 Q278 607.9 273.4 610.0Z" fill="#dfe6fa" opacity=".9"/><path d="M188.8 640 L200 600 L211.2 640Z" fill="#16203f"/><path d="M195.6 615.2 L200 600 L204.4 615.2 Q200 613.2 195.6 615.2Z" fill="#dfe6fa" opacity=".9"/><path d="M107.4 642 L118 604 L128.6 642Z" fill="#16203f"/><path d="M113.8 618.4 L118 604 L122.2 618.4 Q118 616.5 113.8 618.4Z" fill="#dfe6fa" opacity=".9"/><path d="M381.4 644 L392 606 L402.6 644Z" fill="#16203f"/><path d="M387.8 620.4 L392 606 L396.2 620.4 Q392 618.5 387.8 620.4Z" fill="#dfe6fa" opacity=".9"/><path d="M310.8 646 L322 606 L333.2 646Z" fill="#16203f"/><path d="M317.6 621.2 L322 606 L326.4 621.2 Q322 619.2 317.6 621.2Z" fill="#dfe6fa" opacity=".9"/>
+</g>
 <!-- middle snow field -->
 <path d="M-10 640 C60 610 130 600 200 612 C270 624 330 606 410 616 L410 800 L-10 800Z" fill="url(#snowG2)"/>
 <!-- village lights -->
@@ -261,6 +254,7 @@ p{margin:0}
 <!-- foreground pines with lights -->
 <g id="pines"></g>
 </svg>
+<div id="moon"></div>
 <canvas id="snow"></canvas>
 </div>
 
@@ -275,8 +269,9 @@ p{margin:0}
 
 <!-- 1. Start / music -->
 <section class="scr" id="s-start">
-  <h1 style="margin-top:4px" id="siteTitle">Artúr<br>karácsonya</h1>
-  <p class="sub" style="margin-top:8px">Titkos ajándékhúzás és kívánságlista,<br>Artúr mancsával kihúzva 🐾</p>
+  <h1 style="margin-top:4px;white-space:nowrap" id="siteTitle">Artúr karácsonya</h1>
+  <p class="sub" style="margin-top:6px">Titkos ajándékhúzás és kívánságlista<span class="sub2">,<br>Artúr mancsával kihúzva</span> 🐾</p>
+  <div class="grow"></div>
   <button class="startcat" id="startFace" aria-label="Artúr"><img class="c cutout" alt="Artúr" id="startImg"></button>
   <button class="btn" data-mus="built"><svg class="paw" viewBox="0 0 100 100" fill="#fff"><use href="#pawI"/></svg> Indulás Artúr dalával</button>
   <button class="btn alt" data-mus="file">♪ Saját zenét választok</button>
@@ -455,7 +450,7 @@ const HAT = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 110"><path
   let last = performance.now();
   (function f(t){ const dt = Math.min(50, t - last)/16.7; last = t; cx.clearRect(0, 0, W, H); cx.fillStyle = "rgba(255,255,255,.9)";
     for (const s of fl){ s.y += s.s*dt*(1 + s.r*.25); s.p += .02*dt; s.x += Math.sin(s.p)*.4*dt; if (s.y > H + 4){ s.y = -4; s.x = Math.random()*W; } cx.globalAlpha = .45 + s.r*.18; if (s.paw) pawF(s.x, s.y, 5 + s.r*1.5); else { cx.beginPath(); cx.arc(s.x, s.y, s.r, 0, 6.283); cx.fill(); } }
-    cx.globalAlpha = 1; requestAnimationFrame(f); })(last);
+    cx.globalAlpha = 1; if (FLY) flyStep(cx, Math.min(.05, dt/60), W, H); requestAnimationFrame(f); })(last);
 })();
 
 /* ---------- Audio: original synthesized waltz + synthesized meows/purr ---------- */
@@ -602,6 +597,7 @@ function go(id){
   const top = id in TITLES && id !== "s-game"; $("top").classList.toggle("on", top);
   $("backBtn").style.visibility = id === "s-menu" ? "hidden" : "visible"; $("ttl").style.visibility = id === "s-menu" ? "hidden" : "visible";
   $("ttl").textContent = TITLES[id] || "";
+  if (id === "s-start") requestAnimationFrame(placeStartCat); else { $("moon").style.display = ""; $("moon").style.top = ""; }
   if (id === "s-menu") renderMenu();
   if (id === "s-gift") renderGift();
   if (id === "s-mine") renderMine();
@@ -947,6 +943,69 @@ function gmStart(bpm, lvl){
 function gmStop(){ if (GM.timer){ clearInterval(GM.timer); GM.timer = null; } if (GM.bus && A.ctx){ const b = GM.bus, t = A.ctx.currentTime; b.gain.setValueAtTime(b.gain.value, t); b.gain.linearRampToValueAtTime(0, t + .3); setTimeout(() => b.disconnect(), 400); GM.bus = null; } }
 function pauseMainMusic(){ if (A.mode === "built") stopBuiltIn(); if (A.mode === "own" && A.el) A.el.pause(); }
 function resumeMainMusic(){ if (A.mode === "built") startBuiltIn(); if (A.mode === "own" && A.el) A.el.play().catch(() => {}); }
+
+/* ---------- Start screen: Artúr beside the castle, stunt plane towing Santa on a rope ---------- */
+function placeStartCat(){
+  if (S.scr !== "s-start") return;
+  const cat = $("startFace"), img = $("startImg"), btn = document.querySelector('#s-start [data-mus="built"]'), sub = document.querySelector("#s-start .sub");
+  const tower = document.querySelector("#castle").getBoundingClientRect(), b = btn.getBoundingClientRect(), t = sub.getBoundingClientRect();
+  const asp = img.naturalWidth && img.naturalHeight ? img.naturalWidth/img.naturalHeight : .76;
+  const left = -12, maxW = tower.left - left - 30, maxH = b.top + 22 - (t.bottom + 14);
+  let h = Math.min(maxH, maxW/asp, 360); h = Math.max(h, 120);
+  const gap = tower.top - t.bottom, mn = $("moon"); if (gap > 70){ mn.style.display = ""; mn.style.top = (t.bottom + gap*.55 - 20) + "px"; } else mn.style.display = "none";
+  cat.style.height = h + "px"; cat.style.left = left + "px"; cat.style.top = (b.top + 22 - h) + "px";
+}
+addEventListener("resize", placeStartCat);
+$("startImg").addEventListener("load", placeStartCat);
+var FLY = { on:false, t:0, pts:[], sl:null };
+function drawPlane(x, c, px, py, ang){
+  x.save(); x.translate(px, py); x.rotate(ang); x.scale(c, c);
+  x.fillStyle = "#e8eef8"; x.beginPath(); x.moveTo(30, 0); x.quadraticCurveTo(26, -7, 10, -7); x.lineTo(-26, -3); x.lineTo(-30, -2); x.lineTo(-30, 2); x.lineTo(-26, 3); x.lineTo(10, 7); x.quadraticCurveTo(26, 7, 30, 0); x.fill();
+  x.fillStyle = "#d8394f"; x.beginPath(); x.moveTo(30, 0); x.quadraticCurveTo(27, -4.5, 20, -6); x.lineTo(20, 6); x.quadraticCurveTo(27, 4.5, 30, 0); x.fill();
+  x.fillRect(-6, -6.5, 6, 13);
+  x.fillStyle = "#d8394f"; x.beginPath(); x.moveTo(-22, -2); x.lineTo(-31, -15); x.lineTo(-27, -15); x.lineTo(-14, -3); x.fill();
+  x.fillStyle = "#c9d3e6"; x.beginPath(); x.ellipse(2, 3, 5, 18, 0, 0, 6.283); x.fill();
+  x.fillStyle = "#d8394f"; x.fillRect(-1, 14, 6, 6); x.fillRect(-1, -20, 6, 0);
+  x.fillStyle = "#7fd3ff"; x.beginPath(); x.ellipse(10, -6, 6, 3.2, 0, 3.14, 6.283); x.fill();
+  x.fillStyle = "rgba(255,255,255,.55)"; x.beginPath(); x.ellipse(31, 0, 1.5, 10*Math.abs(Math.sin(performance.now()/30)), 0, 0, 6.283); x.fill();
+  x.restore();
+}
+function drawSleigh(x, c, px, py, ang){
+  x.save(); x.translate(px, py); x.rotate(ang); x.scale(c, c);
+  x.fillStyle = "#6b3a1e"; x.beginPath(); x.moveTo(-18, -14); x.lineTo(-16, -2); x.lineTo(-10, -18); x.fill();
+  x.fillStyle = "#e8ac3b"; x.lineWidth = 2.2; x.strokeStyle = "#f3c969"; x.beginPath(); x.moveTo(-22, 8); x.lineTo(16, 8); x.quadraticCurveTo(24, 8, 24, 2); x.stroke();
+  x.fillStyle = "#b8213a"; x.beginPath(); x.moveTo(-20, -4); x.lineTo(14, -4); x.quadraticCurveTo(20, -4, 20, 2); x.lineTo(18, 6); x.lineTo(-18, 6); x.quadraticCurveTo(-24, 0, -20, -4); x.fill();
+  x.fillStyle = "#8a5a2e"; x.beginPath(); x.ellipse(-12, -9, 7, 7, 0, 0, 6.283); x.fill();
+  x.fillStyle = "#d8394f"; x.beginPath(); x.ellipse(4, -9, 7, 8, 0, 0, 6.283); x.fill();
+  x.fillStyle = "#fff"; x.fillRect(-3, -6, 14, 3);
+  x.fillStyle = "#f6cfb4"; x.beginPath(); x.arc(6, -20, 4.6, 0, 6.283); x.fill();
+  x.fillStyle = "#fff"; x.beginPath(); x.ellipse(6, -16.5, 5, 3.6, 0, 0, 3.14); x.fill();
+  x.fillStyle = "#d8394f"; x.beginPath(); x.moveTo(1, -22); x.quadraticCurveTo(6, -33, 14, -27); x.lineTo(10, -22); x.fill();
+  x.fillStyle = "#fff"; x.fillRect(1, -23.5, 10, 2.4); x.beginPath(); x.arc(14, -27, 2, 0, 6.283); x.fill();
+  x.fillStyle = "#f6cfb4"; x.beginPath(); x.arc(13, -12, 2, 0, 6.283); x.fill();
+  x.restore();
+}
+function flyStart(W){ const N = 11, L = 8; const sb = document.querySelector("#s-start .sub").getBoundingClientRect(), ct = document.querySelector("#castle").getBoundingClientRect(); const gap = ct.top - sb.bottom; FLY.y0 = sb.bottom + Math.min(30, Math.max(14, gap*.2)); FLY.amp = Math.max(3, Math.min(14, (gap - 70)/3)); FLY.pts = []; for (let i = 0; i < N; i++) FLY.pts.push({ x:-60 - i*L, y:FLY.y0 + 10, ox:-60 - i*L, oy:FLY.y0 + 10 }); FLY.seg = L; FLY.on = true; FLY.t = 0; FLY.dir = 1; FLY.W = W; }
+function flyStep(x, dt, W, H){
+  if (S.scr !== "s-start"){ FLY.on = false; return; }
+  if (!FLY.on){ FLY.wait = (FLY.wait == null ? 1.5 : FLY.wait) - dt; if (FLY.wait <= 0){ flyStart(W); FLY.wait = 14 + Math.random()*8; } return; }
+  FLY.t += dt;
+  const c = Math.min(1.15, W/380), speed = 80*c, baseY = FLY.y0 + FLY.amp;
+  const px = -60 + FLY.t*speed, py = baseY + Math.sin(FLY.t*1.3)*FLY.amp*.7 + Math.sin(FLY.t*.5)*FLY.amp*.3;
+  const vy = Math.cos(FLY.t*1.3)*FLY.amp*.7*1.3 + Math.cos(FLY.t*.5)*FLY.amp*.15, ang = Math.atan2(vy, speed);
+  const tail = { x:px - 30*c*Math.cos(ang), y:py - 30*c*Math.sin(ang) };
+  const P = FLY.pts, L = FLY.seg*c;
+  for (let i = 1; i < P.length; i++){ const p = P[i], vx = (p.x - p.ox)*.985, vyy = (p.y - p.oy)*.985; p.ox = p.x; p.oy = p.y; const m = i === P.length - 1 ? 1 : .35; p.x += vx; p.y += vyy + 45*m*dt*dt; }
+  P[0].x = tail.x; P[0].y = tail.y; P[0].ox = tail.x; P[0].oy = tail.y;
+  for (let k = 0; k < 10; k++){ for (let i = 1; i < P.length; i++){ const a = P[i - 1], b = P[i], dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1, diff = (d - L)/d; if (i === 1){ b.x -= dx*diff; b.y -= dy*diff; } else { a.x += dx*diff*.5; a.y += dy*diff*.5; b.x -= dx*diff*.5; b.y -= dy*diff*.5; } } P[0].x = tail.x; P[0].y = tail.y; }
+  const end = P[P.length - 1], pre = P[P.length - 3], sang = Math.atan2(pre.y - end.y, pre.x - end.x)*.6;
+  x.strokeStyle = "rgba(235,240,250,.85)"; x.lineWidth = 1.2; x.beginPath(); x.moveTo(P[0].x, P[0].y);
+  for (let i = 1; i < P.length - 1; i++){ const mx = (P[i].x + P[i + 1].x)/2, my = (P[i].y + P[i + 1].y)/2; x.quadraticCurveTo(P[i].x, P[i].y, mx, my); }
+  x.lineTo(end.x + 18*c*Math.cos(sang), end.y - 2*c + 18*c*Math.sin(sang)); x.stroke();
+  drawSleigh(x, c, end.x - 4*c, end.y + 4*c, sang);
+  drawPlane(x, c, px, py, ang);
+  if (end.x > W + 120) FLY.on = false;
+}
 
 /* ---------- Extra cat everywhere: paw prints on tap, Artúr peeking in from the edges ---------- */
 document.addEventListener("pointerdown", e => {
